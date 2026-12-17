@@ -1,0 +1,88 @@
+@if (isOpen) {
+  <div class="modal" (click)="close()">
+    <!-- Evita que un clic dentro de la ventana llegue al fondo y cierre el modal. -->
+    <div class="modal-caja" (click)="$event.stopPropagation()">
+      <div class="modal-titulo">
+        <h2>Ane Martín</h2>
+        <button type="button" (click)="close()">×</button>
+      </div>
+
+      <div class="pestanas">
+        <button
+          type="button"
+          [class.activo]="activeTab === 'followers'"
+          (click)="selectTab('followers')"
+        >
+          Seguidores (248)
+        </button>
+        <button
+          type="button"
+          [class.activo]="activeTab === 'following'"
+          (click)="selectTab('following')"
+        >
+          Seguidos (180)
+        </button>
+      </div>
+
+      <input class="buscador" type="search" placeholder="Buscar personas">
+
+      @if (activeTab === 'followers') {
+
+        <div class="usuario">
+          <div class="avatar">LM</div>
+          <div class="datos">
+            <strong>Lucía Moreno</strong>
+            <span>&#64;luciamoreno · Te sigue</span>
+          </div>
+          <button class="boton-suprimir" type="button">Suprimir</button>
+        </div>
+
+        <div class="usuario">
+          <div class="avatar">IR</div>
+          <div class="datos">
+            <strong>Iker Ruiz</strong>
+            <span>&#64;ikeru · Te sigue</span>
+          </div>
+          <button class="boton-suprimir" type="button">Suprimir</button>
+        </div>
+
+        <div class="usuario">
+          <div class="avatar">MC</div>
+          <div class="datos">
+            <strong>Marta Cifuentes</strong>
+            <span>&#64;martacifuentes · Te sigue</span>
+          </div>
+          <button class="boton-suprimir" type="button">Suprimir</button>
+        </div>
+      } @else {
+
+        <div class="usuario">
+          <div class="avatar">JG</div>
+          <div class="datos">
+            <strong>Javier Gómez</strong>
+            <span>&#64;javigomez · Siguiendo</span>
+          </div>
+          <button class="boton-siguiendo" type="button">Siguiendo</button>
+        </div>
+
+        <div class="usuario">
+          <div class="avatar">EP</div>
+          <div class="datos">
+            <strong>Elena Pérez</strong>
+            <span>&#64;elenaperez · Siguiendo</span>
+          </div>
+          <button class="boton-siguiendo" type="button">Siguiendo</button>
+        </div>
+
+        <div class="usuario">
+          <div class="avatar">IR</div>
+          <div class="datos">
+            <strong>Iker Ruiz</strong>
+            <span>&#64;ikeru · Siguiendo</span>
+          </div>
+          <button class="boton-siguiendo" type="button">Siguiendo</button>
+        </div>
+      }
+    </div>
+  </div>
+}

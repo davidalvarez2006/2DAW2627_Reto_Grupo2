@@ -1,23 +1,28 @@
 <aside class="sidebar" aria-label="Navegación principal">
-  <a class="sidebar__brand" href="/" aria-label="Hello World, inicio">hello world.</a>
+  <a class="sidebar__brand" routerLink="/" aria-label="Hello World, inicio">hello world.</a>
 
   <nav class="sidebar__navigation" aria-label="Secciones">
-    <a class="sidebar__link sidebar__link--active" href="/" aria-current="page">
+    <a
+      class="sidebar__link"
+      routerLink="/"
+      routerLinkActive="sidebar__link--active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
       <img class="sidebar__icon" src="/icons/house.svg" alt="" />
       <span class="sidebar__label-desktop">Para ti</span>
       <span class="sidebar__label-mobile">Inicio</span>
     </a>
-    <a class="sidebar__link" href="/buscar-usuarios">
+    <a class="sidebar__link" routerLink="/buscar-usuarios" routerLinkActive="sidebar__link--active" ariaCurrentWhenActive="page">
       <img class="sidebar__icon" src="/icons/search.svg" alt="" />
       <span class="sidebar__label-desktop">Buscar usuarios</span>
       <span class="sidebar__label-mobile">Buscar</span>
     </a>
-    <a class="sidebar__link" href="/mensajes">
+    <a class="sidebar__link" routerLink="/mensajes" routerLinkActive="sidebar__link--active" ariaCurrentWhenActive="page">
       <img class="sidebar__icon" src="/icons/message-circle.svg" alt="" />
       <span class="sidebar__label-desktop">Mensajes</span>
       <span class="sidebar__label-mobile">Chats</span>
     </a>
-    <a class="sidebar__link" href="/profile">
+    <a class="sidebar__link" routerLink="/profile" routerLinkActive="sidebar__link--active" ariaCurrentWhenActive="page">
       <img class="sidebar__icon" src="/icons/user-round.svg" alt="" />
       <span class="sidebar__label-desktop">Perfil</span>
       <span class="sidebar__label-mobile">Perfil</span>

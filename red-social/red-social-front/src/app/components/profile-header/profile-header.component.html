@@ -7,8 +7,8 @@
 
       <ul class="profile-header__stats">
         <li><strong>24</strong><span>publicaciones</span></li>
-        <li><strong>248</strong><span>seguidores</span></li>
-        <li><strong>180</strong><span>seguidos</span></li>
+        <li><button type="button" (click)="openFollowModal('followers')"><strong>248</strong><span>seguidores</span></button></li>
+        <li><button type="button" (click)="openFollowModal('following')"><strong>180</strong><span>seguidos</span></button></li>
       </ul>
     </div>
   </div>
@@ -23,3 +23,9 @@
     <button type="button">Añadir publicación</button>
   </div>
 </section>
+
+<app-follow-list
+  [isOpen]="followModalOpen"
+  [initialTab]="followModalTab"
+  (closed)="closeFollowModal()"
+/>
