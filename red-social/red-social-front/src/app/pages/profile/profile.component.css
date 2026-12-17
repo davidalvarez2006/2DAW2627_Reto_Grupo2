@@ -11,7 +11,8 @@
   align-content: start;
 }
 
-.profile-main > app-profile-header {
+.profile-main > app-profile-header,
+.profile-main > app-profile-posts {
   width: 100%;
 }
 
